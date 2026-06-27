@@ -4,6 +4,7 @@ import { RuleBuilder } from "@/components/RuleBuilder";
 import { YamlPanel } from "@/components/YamlPanel";
 import { Fort } from "@/components/Fort";
 import { BreachList } from "@/components/BreachList";
+import { YamlAnalyzer } from "@/components/YamlAnalyzer";
 import { evaluate } from "@/lib/rbac/risk";
 import type { PolicyDraft } from "@/lib/rbac/types";
 
@@ -26,7 +27,10 @@ const INITIAL: PolicyDraft = {
   rules: [{ apiGroups: [""], resources: ["pods"], verbs: ["get", "list", "watch"] }],
 };
 
+type Mode = "build" | "analyze";
+
 function Sandbox() {
+  const [mode, setMode] = useState<Mode>("build");
   const [policy, setPolicy] = useState<PolicyDraft>(INITIAL);
   const report = useMemo(() => evaluate(policy), [policy]);
 
@@ -36,21 +40,53 @@ function Sandbox() {
         <p className="font-display text-[10px] uppercase text-[var(--color-knight)]">Sandbox</p>
         <h1 className="font-display text-lg mt-2">Compose any policy</h1>
         <p className="text-sm text-[var(--color-muted-foreground)] mt-2 max-w-2xl">
-          Build a Role or ClusterRole from scratch. The fort reacts in real time —
-          add a wildcard verb or touch secrets and watch what happens.
+          Build a Role or ClusterRole from scratch, or paste an existing manifest to inspect it.
+          The fort reacts in real time — add a wildcard verb or touch secrets and watch what happens.
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-[1fr_400px] gap-6">
-        <div className="space-y-6 order-2 lg:order-1">
-          <RuleBuilder policy={policy} onChange={setPolicy} />
-          <YamlPanel policy={policy} />
-        </div>
-        <div className="space-y-4 order-1 lg:order-2 lg:sticky lg:top-4 lg:self-start">
-          <Fort report={report} />
-          <BreachList report={report} />
-        </div>
+      <div
+        role="tablist"
+        aria-label="Sandbox mode"
+        className="inline-flex mb-6"
+        style={{ border: "3px solid var(--color-border)", borderRadius: 2 }}
+      >
+        {(["build", "analyze"] as const).map((m) => (
+          <button
+            key={m}
+            role="tab"
+            aria-selected={mode === m}
+            onClick={() => setMode(m)}
+            className={`font-display text-[10px] uppercase px-4 py-2 transition-colors ${
+              mode === m
+                ? "bg-[var(--color-knight)] text-[var(--color-parchment)]"
+                : "bg-[var(--color-parchment)] text-[var(--color-foreground)]"
+            }`}
+          >
+            {m === "build" ? "Build rules" : "Paste YAML"}
+          </button>
+        ))}
       </div>
+
+      {mode === "build" ? (
+        <div className="grid lg:grid-cols-[1fr_400px] gap-6">
+          <div className="space-y-6 order-2 lg:order-1">
+            <RuleBuilder policy={policy} onChange={setPolicy} />
+            <YamlPanel policy={policy} />
+          </div>
+          <div className="space-y-4 order-1 lg:order-2 lg:sticky lg:top-4 lg:self-start">
+            <Fort report={report} />
+            <BreachList report={report} />
+          </div>
+        </div>
+      ) : (
+        <YamlAnalyzer
+          onLoadIntoBuilder={(p) => {
+            setPolicy(p);
+            setMode("build");
+          }}
+        />
+      )}
     </div>
   );
 }
