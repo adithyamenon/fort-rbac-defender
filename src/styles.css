@@ -125,3 +125,23 @@
   50% { transform: scale(1.08) translateY(-2px); opacity: 1; }
 }
 .flicker { animation: flame-flicker 0.6s ease-in-out infinite; }
+
+@keyframes smoke-rise {
+  0% { transform: translateY(6%) scale(0.95); opacity: 0; }
+  20% { opacity: 0.85; }
+  100% { transform: translateY(-30%) scale(1.15); opacity: 0; }
+}
+.smoke-rise { animation: smoke-rise 4s ease-out infinite; }
+
+@keyframes banner-sway {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1.5deg); }
+}
+.banner-sway { animation: banner-sway 3.5s ease-in-out infinite; }
+
+@keyframes knight-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.knight-bob { animation: knight-bob 2.8s ease-in-out infinite; }
+
