@@ -115,7 +115,7 @@ function ScenarioPage() {
 
           {showHint > 0 && (
             <div className="pixel-border-sm bg-[var(--color-card)] p-4 space-y-2">
-              {scenario.hints.slice(0, showHint).map((h, i) => (
+              {scenario.hints.slice(0, showHint).map((h: string, i: number) => (
                 <p key={i} className="text-sm">
                   <span className="font-display text-[10px] uppercase text-[var(--color-knight)] mr-2">
                     Hint {i + 1}
