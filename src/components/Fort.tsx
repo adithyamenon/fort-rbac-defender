@@ -1,29 +1,24 @@
 import { useEffect, useState } from "react";
-import fortIntact from "@/assets/pixel/fort-intact.png";
-import fortCracked from "@/assets/pixel/fort-cracked.png";
-import fortBreached from "@/assets/pixel/fort-breached.png";
-import fortOverrun from "@/assets/pixel/fort-overrun.png";
-import knightGuard from "@/assets/pixel/knight-guard.png";
-import knightWorried from "@/assets/pixel/knight-worried.png";
-import knightPanicked from "@/assets/pixel/knight-panicked.png";
-import knightDefeated from "@/assets/pixel/knight-defeated.png";
+import fortImg from "@/assets/pixel/fort-intact.png";
+import knightImg from "@/assets/pixel/knight-guard.png";
 import goblin from "@/assets/pixel/goblin.png";
 import fire from "@/assets/pixel/fire.png";
 import type { RiskReport } from "@/lib/rbac/types";
 
 const FORT_BY_LEVEL = {
-  safe: fortIntact,
-  caution: fortCracked,
-  risky: fortBreached,
-  critical: fortOverrun,
+  safe: fortImg,
+  caution: fortImg,
+  risky: fortImg,
+  critical: fortImg,
 } as const;
 
 const KNIGHT_BY_LEVEL = {
-  safe: knightGuard,
-  caution: knightWorried,
-  risky: knightPanicked,
-  critical: knightDefeated,
+  safe: knightImg,
+  caution: knightImg,
+  risky: knightImg,
+  critical: knightImg,
 } as const;
+
 
 const LEVEL_LABEL = {
   safe: "All quiet on the battlements",
