@@ -51,7 +51,8 @@ export function Fort({ report }: { report: RiskReport }) {
 
   const showFire = report.breaches.some((b) => b.effect === "fire") || report.level === "critical";
   const showGoblin =
-    report.breaches.some((b) => b.effect === "goblin" || b.effect === "gate") || report.level === "critical";
+    report.breaches.some((b) => b.effect === "goblin" || b.effect === "gate") ||
+    report.level === "critical";
   const showSmoke = report.level === "risky" || report.level === "critical";
   const hp = HP_BY_LEVEL[report.level];
 
@@ -224,15 +225,15 @@ export function Fort({ report }: { report: RiskReport }) {
                 report.level === "critical"
                   ? "translateX(-50%) rotate(78deg) translateY(10%)"
                   : report.level === "risky"
-                  ? "translateX(-50%) rotate(-6deg)"
-                  : "translateX(-50%)",
+                    ? "translateX(-50%) rotate(-6deg)"
+                    : "translateX(-50%)",
               transformOrigin: "bottom center",
               filter:
                 report.level === "critical"
                   ? "grayscale(0.6) brightness(0.6)"
                   : report.level === "risky"
-                  ? "brightness(0.9)"
-                  : "none",
+                    ? "brightness(0.9)"
+                    : "none",
               zIndex: 5,
             }}
             width={768}
@@ -276,8 +277,7 @@ export function Fort({ report }: { report: RiskReport }) {
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-[12%] pointer-events-none"
           style={{
-            background:
-              "linear-gradient(to top, rgba(0,0,0,0.5), transparent)",
+            background: "linear-gradient(to top, rgba(0,0,0,0.5), transparent)",
           }}
         />
       </div>

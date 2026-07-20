@@ -13,7 +13,9 @@ function ruleCovers(user: Rule, expected: Rule): boolean {
   const uv = new Set(user.verbs);
   const covers = (need: string[], have: Set<string>) =>
     need.every((n) => have.has(n) || have.has("*"));
-  return covers(expected.apiGroups, ua) && covers(expected.resources, ur) && covers(expected.verbs, uv);
+  return (
+    covers(expected.apiGroups, ua) && covers(expected.resources, ur) && covers(expected.verbs, uv)
+  );
 }
 
 export type CheckResult =
@@ -23,7 +25,10 @@ export type CheckResult =
 
 export function checkAnswer(user: PolicyDraft, expected: PolicyDraft): CheckResult {
   if (user.kind !== expected.kind) {
-    return { kind: "missing", message: `Wrong kind — expected ${expected.kind}, got ${user.kind}.` };
+    return {
+      kind: "missing",
+      message: `Wrong kind — expected ${expected.kind}, got ${user.kind}.`,
+    };
   }
   if (expected.kind === "Role" && user.namespace !== expected.namespace) {
     return {
@@ -59,6 +64,7 @@ export function checkAnswer(user: PolicyDraft, expected: PolicyDraft): CheckResu
 
   return {
     kind: "overbroad",
-    message: "Works, but you granted more than the goal asked for. Tighten the rules to keep the fort safe.",
+    message:
+      "Works, but you granted more than the goal asked for. Tighten the rules to keep the fort safe.",
   };
 }

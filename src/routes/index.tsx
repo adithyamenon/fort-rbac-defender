@@ -5,9 +5,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "RBAC Fort — Learn Kubernetes RBAC by defending a castle" },
-      { name: "description", content: "Compose Role and ClusterRole YAML, copy it, and watch a pixel-art knight react when your permissions are too broad." },
+      {
+        name: "description",
+        content:
+          "Compose Role and ClusterRole YAML, copy it, and watch a pixel-art knight react when your permissions are too broad.",
+      },
       { property: "og:title", content: "RBAC Fort" },
-      { property: "og:description", content: "Learn Kubernetes RBAC by defending a pixel-art castle." },
+      {
+        property: "og:description",
+        content: "Learn Kubernetes RBAC by defending a pixel-art castle.",
+      },
     ],
   }),
   component: Index,
@@ -29,11 +36,12 @@ function Index() {
             <div className="pixel-border bg-[var(--color-parchment)]/95 backdrop-blur p-5 max-w-xl">
               <h1 className="font-display text-base sm:text-lg leading-tight">
                 Learn Kubernetes <span className="text-[var(--color-knight)]">RBAC</span>
-                <br />by defending a fort.
+                <br />
+                by defending a fort.
               </h1>
               <p className="mt-3 text-sm text-[var(--color-muted-foreground)]">
-                Build Role / ClusterRole YAML you can copy straight into kubectl.
-                Every risky verb you add cracks the walls and brings the goblins closer.
+                Build Role / ClusterRole YAML you can copy straight into kubectl. Every risky verb
+                you add cracks the walls and brings the goblins closer.
               </p>
               <div className="mt-4 flex gap-2 flex-wrap">
                 <Link

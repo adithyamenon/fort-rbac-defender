@@ -1,7 +1,7 @@
 import type { PolicyDraft, Rule } from "./types";
 
 function yamlString(v: string): string {
-  if (v === "" || v === "*" || /[:#\s\-{}\[\],&*?|<>=!%@`]/.test(v)) {
+  if (v === "" || v === "*" || /[:#\s\-{}[\],&*?|<>=!%@`]/.test(v)) {
     return `"${v.replace(/"/g, '\\"')}"`;
   }
   return v;

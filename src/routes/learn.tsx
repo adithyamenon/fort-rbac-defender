@@ -7,9 +7,16 @@ export const Route = createFileRoute("/learn")({
   head: () => ({
     meta: [
       { title: "Scenarios — RBAC Fort" },
-      { name: "description", content: "Guided Kubernetes RBAC lessons. Each scenario gives a goal, lets you build the YAML, and checks your answer." },
+      {
+        name: "description",
+        content:
+          "Guided Kubernetes RBAC lessons. Each scenario gives a goal, lets you build the YAML, and checks your answer.",
+      },
       { property: "og:title", content: "RBAC Fort — Scenarios" },
-      { property: "og:description", content: "Guided Kubernetes RBAC lessons with a knight defending a fort." },
+      {
+        property: "og:description",
+        content: "Guided Kubernetes RBAC lessons with a knight defending a fort.",
+      },
     ],
   }),
   component: LearnLayout,
@@ -34,8 +41,8 @@ function LearnIndex() {
         <p className="font-display text-[10px] uppercase text-[var(--color-knight)]">Scenarios</p>
         <h1 className="font-display text-lg mt-2">Pick a quest</h1>
         <p className="text-sm text-[var(--color-muted-foreground)] mt-2 max-w-2xl">
-          Each scenario describes a real-world Kubernetes need. Build the smallest
-          policy that satisfies it without breaching the fort.
+          Each scenario describes a real-world Kubernetes need. Build the smallest policy that
+          satisfies it without breaching the fort.
         </p>
       </div>
 
@@ -56,7 +63,9 @@ function LearnIndex() {
                 {status && (
                   <span
                     className={`font-display text-[10px] uppercase ${
-                      status === "exact" ? "text-[var(--color-success)]" : "text-[var(--color-caution)]"
+                      status === "exact"
+                        ? "text-[var(--color-success)]"
+                        : "text-[var(--color-caution)]"
                     }`}
                   >
                     {status === "exact" ? "★ perfect" : "✓ passed"}

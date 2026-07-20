@@ -1,3 +1,10 @@
+# Original design notes
+
+> This is the original scoping doc written before the first build pass. It's kept
+> for history/context — some details (route list, build order) reflect the initial
+> plan rather than the current state of the code. See [architecture.md](architecture.md)
+> for how the engine actually works today.
+
 ## Concept
 
 A playful, retro-arcade site that teaches Kubernetes RBAC. As the user composes a Role/ClusterRole, a pixel-art knight defends a fort. Safe, narrowly-scoped permissions keep the fort intact; broad/dangerous permissions (e.g. `secrets: *`, `*: *`, cluster-wide writes) trigger visible breaches — wall cracks, fires, enemies inside — with a clear explanation of *why* each permission is risky.
