@@ -41,6 +41,17 @@ function ruleBreaches(rule: Rule, idx: number, kind: PolicyDraft["kind"]): Breac
     });
   }
 
+  if (hasWildcardVerb && hasWildcardResource && hasWildcardGroup) {
+    out.push({
+      id: "cluster-admin-equivalent",
+      title: "This rule IS cluster-admin",
+      why: 'apiGroups: ["*"], resources: ["*"], verbs: ["*"] together grant every action on every resource in every API group — identical in effect to binding the built-in cluster-admin ClusterRole.',
+      effect: "down",
+      ruleIndex: idx,
+      severity: 4,
+    });
+  }
+
   if (rule.resources.includes("secrets") || hasWildcardResource) {
     if (reads.length > 0) {
       out.push({
@@ -94,6 +105,50 @@ function ruleBreaches(rule: Rule, idx: number, kind: PolicyDraft["kind"]): Breac
     }
   }
 
+  if (
+    rule.apiGroups.includes("rbac.authorization.k8s.io") &&
+    (rule.resources.includes("roles") || rule.resources.includes("clusterroles"))
+  ) {
+    if (rule.verbs.includes("escalate")) {
+      out.push({
+        id: "escalate-verb",
+        title: '"escalate" verb on roles',
+        why: 'The "escalate" verb lets the holder grant permissions they don\'t themselves have — it bypasses the usual rule that you can only hand out permissions you already hold. This is the textbook RBAC privilege-escalation primitive, independent of any create/update access.',
+        effect: "down",
+        ruleIndex: idx,
+        severity: 4,
+      });
+    }
+    if (rule.verbs.includes("bind")) {
+      out.push({
+        id: "bind-verb",
+        title: '"bind" verb on roles',
+        why: 'The "bind" verb lets the holder attach any existing Role/ClusterRole to a subject via a RoleBinding, even ones with permissions the holder doesn\'t have — a direct path to privilege escalation.',
+        effect: "down",
+        ruleIndex: idx,
+        severity: 4,
+      });
+    }
+  }
+
+  if (
+    rule.verbs.includes("impersonate") &&
+    (rule.apiGroups.includes("") || hasWildcardGroup) &&
+    (rule.resources.includes("users") ||
+      rule.resources.includes("groups") ||
+      rule.resources.includes("serviceaccounts") ||
+      hasWildcardResource)
+  ) {
+    out.push({
+      id: "impersonate",
+      title: "Can impersonate identities",
+      why: '"impersonate" lets the holder act as any user, group, or service account in scope — including cluster-admin identities — completely bypassing their own RBAC grants.',
+      effect: "goblin",
+      ruleIndex: idx,
+      severity: 4,
+    });
+  }
+
   if (kind === "ClusterRole" && writes.length > 0) {
     out.push({
       id: "cluster-write",
@@ -113,6 +168,17 @@ function ruleBreaches(rule: Rule, idx: number, kind: PolicyDraft["kind"]): Breac
       effect: "crack",
       ruleIndex: idx,
       severity: 2,
+    });
+  }
+
+  if (rule.resources.includes("nodes/proxy")) {
+    out.push({
+      id: "nodes-proxy",
+      title: "Proxies to the kubelet API",
+      why: "nodes/proxy forwards requests straight to the kubelet API on each node — enough to run arbitrary commands in any pod on that node and read its filesystem. This is far more dangerous than reading the nodes object itself.",
+      effect: "fire",
+      ruleIndex: idx,
+      severity: 4,
     });
   }
 

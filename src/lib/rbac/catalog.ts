@@ -7,6 +7,9 @@ export const VERBS = [
   "patch",
   "delete",
   "deletecollection",
+  "escalate",
+  "bind",
+  "impersonate",
   "*",
 ] as const;
 
@@ -32,8 +35,14 @@ export const API_GROUPS: ApiGroupDef[] = [
       { name: "secrets", description: "Sensitive credentials (DANGEROUS)" },
       { name: "namespaces", description: "Namespaces (cluster-scoped)" },
       { name: "nodes", description: "Cluster nodes (cluster-scoped)" },
+      {
+        name: "nodes/proxy",
+        description: "Proxy to the kubelet API — node compromise (DANGEROUS)",
+      },
       { name: "serviceaccounts", description: "Service accounts" },
       { name: "serviceaccounts/token", description: "Mint SA tokens (DANGEROUS)" },
+      { name: "users", description: "Impersonate a user identity (DANGEROUS)" },
+      { name: "groups", description: "Impersonate a group (DANGEROUS)" },
       { name: "persistentvolumeclaims", description: "Storage claims" },
       { name: "events", description: "Cluster events" },
       { name: "*", description: "All resources (DANGEROUS)" },

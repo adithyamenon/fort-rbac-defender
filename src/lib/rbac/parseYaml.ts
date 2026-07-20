@@ -17,6 +17,9 @@ const VALID_VERBS: Verb[] = [
   "patch",
   "delete",
   "deletecollection",
+  "escalate",
+  "bind",
+  "impersonate",
   "*",
 ];
 
@@ -65,6 +68,17 @@ export function parsePolicyYaml(input: string): YamlParseResult {
   }
 
   const warnings: string[] = [];
+
+  if (kind === "ClusterRole" && d.aggregationRule) {
+    warnings.push(
+      "This ClusterRole has an aggregationRule — its real permissions are assembled dynamically from other ClusterRoles matching the label selector, not from the rules: field alone. An empty (or sparse) rules: list here does NOT mean this role is safe.",
+    );
+  }
+
+  if (kind === "Role" && !namespace) {
+    warnings.push('No namespace set on this Role — defaulting to "default".');
+  }
+
   const rules: Rule[] = [];
 
   try {
@@ -97,7 +111,7 @@ export function parsePolicyYaml(input: string): YamlParseResult {
   const policy: PolicyDraft = {
     kind: kind as Kind,
     name,
-    namespace: kind === "Role" ? namespace ?? "default" : undefined,
+    namespace: kind === "Role" ? (namespace ?? "default") : undefined,
     rules,
   };
 
