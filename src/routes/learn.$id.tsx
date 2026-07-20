@@ -5,7 +5,7 @@ import { YamlPanel } from "@/components/YamlPanel";
 import { Fort } from "@/components/Fort";
 import { BreachList } from "@/components/BreachList";
 import { evaluate } from "@/lib/rbac/risk";
-import { findScenario } from "@/lib/rbac/scenarios";
+import { findScenario, type Scenario } from "@/lib/rbac/scenarios";
 import { checkAnswer, type CheckResult } from "@/lib/rbac/check";
 import { setStatus } from "@/lib/progress";
 import type { PolicyDraft } from "@/lib/rbac/types";
@@ -34,7 +34,10 @@ export const Route = createFileRoute("/learn/$id")({
   notFoundComponent: () => (
     <div className="max-w-md mx-auto p-12 text-center">
       <p className="font-display text-sm uppercase">Scenario not found.</p>
-      <Link to="/learn" className="font-display text-xs uppercase text-[var(--color-knight)] mt-4 inline-block">
+      <Link
+        to="/learn"
+        className="font-display text-xs uppercase text-[var(--color-knight)] mt-4 inline-block"
+      >
         ← Back to scenarios
       </Link>
     </div>
@@ -42,7 +45,12 @@ export const Route = createFileRoute("/learn/$id")({
 });
 
 function ScenarioPage() {
-  const { scenario } = Route.useLoaderData();
+  // TanStack Router's generated route tree doesn't thread this loader's return
+  // type through `.update()` correctly in the current package versions, so
+  // `useLoaderData()` resolves to `undefined` here even though the loader
+  // always returns `{ scenario }` (or throws `notFound()` first). Assert the
+  // known shape rather than losing type safety on the rest of this component.
+  const { scenario } = Route.useLoaderData() as { scenario: Scenario };
   const [policy, setPolicy] = useState<PolicyDraft>(scenario.starter);
   const [result, setResult] = useState<CheckResult | null>(null);
   const [showAnswer, setShowAnswer] = useState(false);
@@ -53,7 +61,7 @@ function ScenarioPage() {
     setResult(null);
     setShowAnswer(false);
     setShowHint(0);
-  }, [scenario.id]);
+  }, [scenario.id, scenario.starter]);
 
   const report = useMemo(() => evaluate(policy), [policy]);
 
@@ -159,7 +167,7 @@ function ScenarioPage() {
             <div className="pixel-border-sm bg-[var(--color-card)] p-4">
               <p className="font-display text-[10px] uppercase mb-2">Reference solution</p>
               <pre className="font-mono text-xs whitespace-pre overflow-x-auto p-3 bg-[var(--color-parchment)] pixel-border-sm">
-{policyToYaml(scenario.expected)}
+                {policyToYaml(scenario.expected)}
               </pre>
             </div>
           )}

@@ -42,7 +42,7 @@ export function YamlPanel({ policy }: { policy: PolicyDraft }) {
         </div>
       </div>
       <pre className="font-mono text-xs leading-relaxed whitespace-pre overflow-x-auto p-3 bg-[var(--color-parchment)] pixel-border-sm">
-{full}
+        {full}
       </pre>
     </div>
   );

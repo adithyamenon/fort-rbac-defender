@@ -8,9 +8,24 @@ export function SiteHeader() {
           <span className="text-[var(--color-knight)]">RBAC</span> Fort
         </Link>
         <nav className="flex gap-4 font-display text-[10px] uppercase">
-          <Link to="/learn" className="hover:text-[var(--color-knight)] [&.active]:text-[var(--color-knight)]">Learn</Link>
-          <Link to="/sandbox" className="hover:text-[var(--color-knight)] [&.active]:text-[var(--color-knight)]">Sandbox</Link>
-          <Link to="/about" className="hover:text-[var(--color-knight)] [&.active]:text-[var(--color-knight)]">About</Link>
+          <Link
+            to="/learn"
+            className="hover:text-[var(--color-knight)] [&.active]:text-[var(--color-knight)]"
+          >
+            Learn
+          </Link>
+          <Link
+            to="/sandbox"
+            className="hover:text-[var(--color-knight)] [&.active]:text-[var(--color-knight)]"
+          >
+            Sandbox
+          </Link>
+          <Link
+            to="/about"
+            className="hover:text-[var(--color-knight)] [&.active]:text-[var(--color-knight)]"
+          >
+            About
+          </Link>
         </nav>
       </div>
     </header>

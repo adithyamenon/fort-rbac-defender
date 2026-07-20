@@ -10,7 +10,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -37,10 +36,9 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    console.error(error);
   }, [error]);
 
   return (
@@ -78,15 +76,33 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Fort RBAC — Defend the cluster, one permission at a time." },
-      { name: "description", content: "A playful way to learn Kubernetes RBAC — scope your permissions, defend your cluster, and generate real YAML." },
-      { property: "og:title", content: "Fort RBAC — Defend the cluster, one permission at a time." },
-      { property: "og:description", content: "A playful way to learn Kubernetes RBAC — scope your permissions, defend your cluster, and generate real YAML." },
+      {
+        name: "description",
+        content:
+          "A playful way to learn Kubernetes RBAC — scope your permissions, defend your cluster, and generate real YAML.",
+      },
+      {
+        property: "og:title",
+        content: "Fort RBAC — Defend the cluster, one permission at a time.",
+      },
+      {
+        property: "og:description",
+        content:
+          "A playful way to learn Kubernetes RBAC — scope your permissions, defend your cluster, and generate real YAML.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Fort RBAC — Defend the cluster, one permission at a time." },
-      { name: "twitter:description", content: "A playful way to learn Kubernetes RBAC — scope your permissions, defend your cluster, and generate real YAML." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a0ff5dd3-8fdb-4d3c-8943-b557d3eff29e/id-preview-d8bccd0e--e033fafc-f1ee-4280-a2a1-c7ab44650378.lovable.app-1782581017352.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a0ff5dd3-8fdb-4d3c-8943-b557d3eff29e/id-preview-d8bccd0e--e033fafc-f1ee-4280-a2a1-c7ab44650378.lovable.app-1782581017352.png" },
+      {
+        name: "twitter:title",
+        content: "Fort RBAC — Defend the cluster, one permission at a time.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "A playful way to learn Kubernetes RBAC — scope your permissions, defend your cluster, and generate real YAML.",
+      },
+      { property: "og:image", content: "/og-image.png" },
+      { name: "twitter:image", content: "/og-image.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

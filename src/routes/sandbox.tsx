@@ -12,9 +12,16 @@ export const Route = createFileRoute("/sandbox")({
   head: () => ({
     meta: [
       { title: "Sandbox — RBAC Fort" },
-      { name: "description", content: "Free-form Kubernetes RBAC builder. Pick apiGroups, resources and verbs, see the YAML, and watch the fort react." },
+      {
+        name: "description",
+        content:
+          "Free-form Kubernetes RBAC builder. Pick apiGroups, resources and verbs, see the YAML, and watch the fort react.",
+      },
       { property: "og:title", content: "RBAC Fort — Sandbox" },
-      { property: "og:description", content: "Design Kubernetes Role and ClusterRole YAML in a playful sandbox." },
+      {
+        property: "og:description",
+        content: "Design Kubernetes Role and ClusterRole YAML in a playful sandbox.",
+      },
     ],
   }),
   component: Sandbox,
@@ -40,8 +47,8 @@ function Sandbox() {
         <p className="font-display text-[10px] uppercase text-[var(--color-knight)]">Sandbox</p>
         <h1 className="font-display text-lg mt-2">Compose any policy</h1>
         <p className="text-sm text-[var(--color-muted-foreground)] mt-2 max-w-2xl">
-          Build a Role or ClusterRole from scratch, or paste an existing manifest to inspect it.
-          The fort reacts in real time — add a wildcard verb or touch secrets and watch what happens.
+          Build a Role or ClusterRole from scratch, or paste an existing manifest to inspect it. The
+          fort reacts in real time — add a wildcard verb or touch secrets and watch what happens.
         </p>
       </div>
 

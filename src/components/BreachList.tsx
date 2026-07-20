@@ -25,9 +25,7 @@ export function BreachList({ report }: { report: RiskReport }) {
 
   return (
     <div className="pixel-border-sm bg-[var(--color-card)] p-4">
-      <p className="font-display text-[10px] uppercase mb-3">
-        Breaches ({report.breaches.length})
-      </p>
+      <p className="font-display text-[10px] uppercase mb-3">Breaches ({report.breaches.length})</p>
       <ul className="space-y-3">
         {report.breaches.map((b, i) => (
           <li key={`${b.id}-${i}`} className="flex gap-3">
