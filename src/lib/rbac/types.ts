@@ -7,6 +7,9 @@ export type Verb =
   | "patch"
   | "delete"
   | "deletecollection"
+  | "escalate"
+  | "bind"
+  | "impersonate"
   | "*";
 
 export interface Rule {
@@ -29,12 +32,17 @@ export type BreachId =
   | "wildcard-verb"
   | "wildcard-resource"
   | "wildcard-apigroup"
+  | "cluster-admin-equivalent"
   | "secrets-read"
   | "secrets-write"
   | "pods-exec"
   | "escalate-bind"
+  | "escalate-verb"
+  | "bind-verb"
+  | "impersonate"
   | "cluster-write"
   | "nodes-access"
+  | "nodes-proxy"
   | "sa-tokens"
   | "empty";
 

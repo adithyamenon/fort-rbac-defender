@@ -73,7 +73,9 @@ export function RuleBuilder({ policy, onChange }: Props) {
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           <div>
-            <Label htmlFor="rname" className="text-xs">Name</Label>
+            <Label htmlFor="rname" className="text-xs">
+              Name
+            </Label>
             <Input
               id="rname"
               value={policy.name}
@@ -83,7 +85,9 @@ export function RuleBuilder({ policy, onChange }: Props) {
           </div>
           {policy.kind === "Role" && (
             <div>
-              <Label htmlFor="rns" className="text-xs">Namespace</Label>
+              <Label htmlFor="rns" className="text-xs">
+                Namespace
+              </Label>
               <Input
                 id="rns"
                 value={policy.namespace ?? ""}
@@ -120,7 +124,12 @@ export function RuleBuilder({ policy, onChange }: Props) {
                     <button
                       key={opt.value || "core"}
                       type="button"
-                      onClick={() => updateRule(i, { apiGroups: toggle(rule.apiGroups, opt.value), resources: [] })}
+                      onClick={() =>
+                        updateRule(i, {
+                          apiGroups: toggle(rule.apiGroups, opt.value),
+                          resources: [],
+                        })
+                      }
                       className={`px-2 py-1 text-xs font-mono pixel-border-sm transition-colors ${
                         active
                           ? danger
@@ -150,7 +159,10 @@ export function RuleBuilder({ policy, onChange }: Props) {
                     res.name === "*" ||
                     res.name === "secrets" ||
                     res.name === "pods/exec" ||
-                    res.name === "serviceaccounts/token";
+                    res.name === "serviceaccounts/token" ||
+                    res.name === "nodes/proxy" ||
+                    res.name === "users" ||
+                    res.name === "groups";
                   return (
                     <button
                       key={res.name}
@@ -177,12 +189,20 @@ export function RuleBuilder({ policy, onChange }: Props) {
               <div className="flex flex-wrap gap-1.5 mt-1">
                 {VERBS.map((v) => {
                   const active = rule.verbs.includes(v as Verb);
-                  const danger = v === "*" || v === "delete" || v === "deletecollection";
+                  const danger =
+                    v === "*" ||
+                    v === "delete" ||
+                    v === "deletecollection" ||
+                    v === "escalate" ||
+                    v === "bind" ||
+                    v === "impersonate";
                   return (
                     <button
                       key={v}
                       type="button"
-                      onClick={() => updateRule(i, { verbs: toggle(rule.verbs as Verb[], v as Verb) })}
+                      onClick={() =>
+                        updateRule(i, { verbs: toggle(rule.verbs as Verb[], v as Verb) })
+                      }
                       className={`px-2 py-1 text-xs font-mono pixel-border-sm transition-colors ${
                         active
                           ? danger
