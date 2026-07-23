@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a new scenario, risk pattern, or feature
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's missing or could be better?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: >
+        If this is a new RBAC risk pattern, link to the relevant Kubernetes
+        docs if you have them handy — accuracy matters a lot for this
+        project.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Risk engine (src/lib/rbac/risk.ts)
+        - Scenarios (src/lib/rbac/scenarios.ts)
+        - Rule builder / sandbox UI
+        - YAML paste/analyze
+        - Docs / about page
+        - Other
+    validations:
+      required: true
