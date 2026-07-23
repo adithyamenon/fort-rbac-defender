@@ -1,0 +1,30 @@
+name: Bug report
+description: Something is broken, or the RBAC risk model is wrong/inaccurate
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: >
+        If this is about RBAC accuracy (a permission that should/shouldn't be
+        flagged as risky), please include the exact Role/ClusterRole YAML or
+        the apiGroups/resources/verbs combination you used.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL or route
+      placeholder: "/sandbox, /learn/pod-reader, etc."
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Browser, screenshots, console errors, etc.
